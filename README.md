@@ -8,6 +8,16 @@ A Spring Boot 3 payment microservice with MySQL. It provides payment records and
 docker compose up --build
 ```
 
+## GitHub Actions
+
+The workflow [.github/workflows/build-and-publish.yml](.github/workflows/build-and-publish.yml):
+
+- runs Maven tests for pushes and pull requests;
+- publishes the image to `ghcr.io/<owner>/<repository>/payment-service`;
+- adds `latest` and commit-SHA tags on pushes to `main`.
+
+Pull requests build the application and Docker image but do not publish it.
+
 ## API
 
 Create a payment:
