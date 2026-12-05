@@ -6,6 +6,17 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      target_environment:
+        description: Environment to deploy to
+        type: choice
+        required: true
+        options:
+          - DEV
+          - Sandbox
+          - SIT
+          - Staging
+          - Prod
 
 permissions:
   contents: read

@@ -56,4 +56,4 @@ Unit and category names are case-insensitive.
 
 ## GitHub Actions
 
-The workflow [.github/workflows/build-and-publish.yml](.github/workflows/build-and-publish.yml) runs tests on pushes and pull requests and publishes the container image to GHCR on pushes to `main`.
+The workflow [.github/workflows/build-and-publish.yml](.github/workflows/build-and-publish.yml) runs tests on pushes and pull requests and publishes the container image to GHCR on pushes to `main`. Manually starting it from **Actions → Build, test, and publish → Run workflow** asks for a target environment (`DEV`, `Sandbox`, `SIT`, `Staging`, or `Prod`). The current workflow builds and publishes the image; Azure deployment still needs to be connected.
