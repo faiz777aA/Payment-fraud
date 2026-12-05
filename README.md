@@ -1,42 +1,59 @@
-# Payment Microservice
+# Unit Converter Microservice
 
-A Spring Boot 3 payment microservice with MySQL. It provides payment records and local capture/refund state transitions; no external payment provider is configured.
+A stateless Spring Boot API for converting common length, mass, and temperature units. It stores no data and requires no database.
 
-## Run
+## Run locally
+
+Requires Docker:
 
 ```powershell
 docker compose up --build
 ```
 
-## GitHub Actions
-
-The workflow [.github/workflows/build-and-publish.yml](.github/workflows/build-and-publish.yml):
-
-- runs Maven tests for pushes and pull requests;
-- publishes the image to `ghcr.io/<owner>/<repository>/payment-service`;
-- adds `latest` and commit-SHA tags on pushes to `main`.
-
-Pull requests build the application and Docker image but do not publish it.
+The API listens on `http://localhost:8080`.
 
 ## API
 
-Create a payment:
+Convert a value:
 
 ```powershell
-curl -X POST http://localhost:8080/api/payments `
+curl -X POST http://localhost:8080/api/convert `
   -H "Content-Type: application/json" `
-  -H "Idempotency-Key: payment-001" `
-  -d '{\"amount\":100.00,\"currency\":\"USD\",\"externalReference\":\"order-123\"}'
+  -d '{\"category\":\"length\",\"value\":1,\"from\":\"km\",\"to\":\"m\"}'
 ```
 
-Capture:
+Example response:
+
+```json
+{
+  "category": "length",
+  "value": 1,
+  "from": "km",
+  "result": 1000,
+  "to": "m"
+}
+```
+
+List supported units:
 
 ```powershell
-curl -X POST http://localhost:8080/api/payments/{id}/capture
+curl http://localhost:8080/api/units
 ```
 
-Partial or full refund:
+Health check:
 
 ```powershell
-curl -X POST "http://localhost:8080/api/payments/{id}/refund?amount=25.00"
+curl http://localhost:8080/api/health
 ```
+
+Categories and units:
+
+- `length`: `m`, `km`, `cm`, `mm`, `mi`, `yd`, `ft`, `in`
+- `mass`: `kg`, `g`, `mg`, `lb`, `oz`
+- `temperature`: `c`, `f`, `k`
+
+Unit and category names are case-insensitive.
+
+## GitHub Actions
+
+The workflow [.github/workflows/build-and-publish.yml](.github/workflows/build-and-publish.yml) runs tests on pushes and pull requests and publishes the container image to GHCR on pushes to `main`.

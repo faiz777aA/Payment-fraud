@@ -1,4 +1,4 @@
-package com.example.payments.payment;
+package com.example.converter;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -10,8 +10,8 @@ import java.util.Map;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
-    @ExceptionHandler(PaymentException.class)
-    public ResponseEntity<Map<String, String>> handlePaymentException(PaymentException exception) {
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<Map<String, String>> handleConversionError(IllegalArgumentException exception) {
         return ResponseEntity.badRequest().body(Map.of("error", exception.getMessage()));
     }
 
